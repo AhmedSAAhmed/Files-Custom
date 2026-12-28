@@ -8,6 +8,31 @@ Built and shared free by **Ahmed Salama** ([@salama_win](https://www.instagram.c
 
 ---
 
+## Easy Download (Project Folder + Original Blue Logo)
+
+Want the full project folder **with the original baby-blue to midnight-blue Files logo** (`FilesCustom-Blue.ico` & `FilesCustom-Blue.png`)? Follow these 3 quick steps:
+
+<p align="center">
+  <img src="custom/FilesCustom-Blue.png" alt="Files Custom Original Blue Logo" width="128" />
+</p>
+
+1. **Download the folder:**
+   - **No Git needed:** Click the green **`<> Code`** button at the top of this page → **`Download ZIP`**.
+   - Right-click the downloaded `.zip` file → **`Extract All...`** (for example to `C:\Files-Custom`).
+   - *(Or with Git: `git clone https://github.com/AhmedSAAhmed/Files-Custom.git`)*
+2. **Find the original blue logo inside your folder:**
+   - Windows icon (`.ico`, all sizes `16×16` to `256×256`): [`custom/FilesCustom-Blue.ico`](custom/FilesCustom-Blue.ico)
+   - Transparent PNG (`256×256`): [`custom/FilesCustom-Blue.png`](custom/FilesCustom-Blue.png)
+   - All MSIX app tile sizes: `src/Files.App/Assets/AppTiles/Dev/`
+   - All 22 custom sidebar SVG file-type icons: `src/Files.App/Assets/Sidebar/Formats/`
+3. **Use the logo on any Windows shortcut or folder (optional, 20 seconds):**
+   - Right-click your shortcut or folder → **Properties** → **Change Icon...** (or **Customize → Change Icon...**)
+   - Click **Browse...** → pick **`custom\FilesCustom-Blue.ico`** → click **OK** → **Apply**.
+
+To build and install the full **Files Custom** Windows 11 app from the downloaded folder, jump to **[How to Build & Run Locally](#how-to-build--run-locally)** below.
+
+---
+
 ## Why This Exists
 
 Standard Windows File Explorer (and stock Files v4.4) shows **folders only** in the left navigation tree. To see what files are inside a folder, you have to click into it and jump back out.
@@ -43,7 +68,7 @@ Expand any drive or pinned folder with the chevron and see your folders and file
 
 ### 3. Crash-on-exit & packaging fixes
 - `WindowSynchronizationContext` drops queued UI work after window close, and `App.Window_Closed` cleanly ends the process within 5 seconds if final shutdown stalls (fixes upstream crashes seen on close in earlier builds).
-- Side-by-side local package identity (`FilesCustom.Local`, alias `files-custom.exe`, protocol `files-custom:`) with a baby-blue-to-midnight custom app icon (`custom/FilesCustom-Blue.ico`).
+- Side-by-side local package identity (`FilesCustom.Local`, alias `files-custom.exe`, protocol `files-custom:`) with the original baby-blue-to-midnight custom app icon (`custom/FilesCustom-Blue.ico`).
 
 ---
 
@@ -79,7 +104,8 @@ Tested side-by-side against compiled upstream `v4.4` (`FilesDev`) vs `FilesCusto
 - Visual Studio 2022+ with **MSVC v14.44 x64** build tools & **Windows SDK `10.0.26100.0`**
 - A local self-signed code-signing certificate (never commit or share private keys)
 
-### Step 1 — Clone the repo
+### Step 1 — Get the code
+If you already used **Download ZIP** above, open PowerShell inside your extracted folder (`C:\Files-Custom`). Or clone with Git:
 ```powershell
 git clone https://github.com/AhmedSAAhmed/Files-Custom.git
 Set-Location Files-Custom
@@ -129,6 +155,7 @@ Open the **Files** shortcut (package family `FilesCustom.Local`, version `4.4.0.
 
 | Path | What it does |
 |---|---|
+| `custom/FilesCustom-Blue.ico`, `custom/FilesCustom-Blue.png` | Original baby-blue to midnight-blue Files Custom app logo |
 | `src/Files.App/Data/Items/SidebarFileIcons.cs` | Extension → local SVG icon & badge map (max 22 cached sources) |
 | `src/Files.App/Assets/Sidebar/Formats/*.svg` | 22 bundled lightweight file-type SVGs |
 | `src/Files.App/Utils/Storage/Helpers/FolderHelpers.cs` | Mixed folder + file enumeration, natural sorting, independent caps |
