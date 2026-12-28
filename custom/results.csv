@@ -1,0 +1,3 @@
+"Package","Seconds","StartupMs","SampleCount","FolderMismatches","ProcessGroups","Processes","IdleMiB","IdlePrivateMiB","IdlePercent","MeanOpenMiB","PeakMiB","PeakPrivateMiB","OpenCount","After30CyclesMiB","After30CyclesPrivateMiB","LastMiB","LastPrivateMiB","TotalCpuPercent","FinalIntervalCpuPercent"
+"FilesDev","1802.472","1752","409","51","39008+31972","Files.exe+Files.App.Server.exe","425.62","219.07","0.099","385.41","455.23","365.41","57","439.68","230.6","266.79","360.65","0.313","0.021"
+"FilesCustom.Local","1802.492","1682","409","0","31212+22276","Files.exe+Files.App.Server.exe","428.59","223.14","0.113","417.05","472.33","270.98","57","469.88","260.73","356.59","260.3","0.204","0.036"
