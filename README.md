@@ -29,7 +29,28 @@ Want the full project folder **with the original baby-blue to midnight-blue File
    - Right-click your shortcut or folder → **Properties** → **Change Icon...** (or **Customize → Change Icon...**)
    - Click **Browse...** → pick **`custom\FilesCustom-Blue.ico`** → click **OK** → **Apply**.
 
-To build and install the full **Files Custom** Windows 11 app from the downloaded folder, jump to **[How to Build & Run Locally](#how-to-build--run-locally)** below.
+To build and install the full **Files Custom** Windows 11 app from the downloaded folder, use either **[Option A — Let an AI Agent Do It For You](#option-a--let-an-ai-agent-do-it-for-you)** or **[Option B — Manual Build & Run Locally](#how-to-build--run-locally)** below.
+
+---
+
+## Option A — Let an AI Agent Do It For You
+
+Using **Claude Code, Codex, Cursor, Antigravity, or GitHub Copilot**? Copy and paste this single prompt and let your agent handle the download, certificate setup, build, and install safely step by step:
+
+```text
+Set up Files Custom from https://github.com/AhmedSAAhmed/Files-Custom on my Windows 11 x64 PC so I get the IDE-style sidebar folder tree and the original blue Files logo.
+
+Follow these exact steps and stop to ask my confirmation before running any Administrator action, installing missing SDKs, or modifying system certificate stores:
+
+1. Check prerequisites: Windows 11 x64, .NET 10 SDK (global.json uses 10.0.403), Visual Studio 2022+ with MSVC x64 build tools, and Windows SDK 10.0.26100.0 (signtool.exe). Report anything missing before installing.
+2. Clone https://github.com/AhmedSAAhmed/Files-Custom.git into C:\Files-Custom (or reuse the folder if I already downloaded and extracted the ZIP).
+3. Verify the original blue logo files exist at custom\FilesCustom-Blue.ico and custom\FilesCustom-Blue.png (and note where they are if I want to apply them to a shortcut).
+4. Create a local self-signed code-signing certificate in Cert:\CurrentUser\My with subject "CN=Files Custom Local" (never commit, upload, or print any private key). Ask my permission before exporting only the public .cer file and trusting it in Local Machine -> Trusted People so Windows allows sideloading.
+5. Update the hardcoded certificate thumbprint in custom\Rebuild.ps1 to match my new local certificate thumbprint, and if .git\sdk does not exist, update the script (or PATH) to use my global .NET 10 SDK on PATH.
+6. Run .\custom\Check.ps1 first to confirm the enumeration and sorting tests pass.
+7. Run .\custom\Rebuild.ps1 -Install to build Release x64 Native AOT, verify the package, sign it with my local cert, and install it side-by-side without removing my existing Files app.
+8. When finished, tell me how to launch the custom "Files" app (package family FilesCustom.Local), confirm "Settings -> Appearance -> Show files in the sidebar folder tree" is turned ON, and verify the original blue logo is applied.
+```
 
 ---
 
